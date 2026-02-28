@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lecture 7 · Finance Activities</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════ TOKENS ═══════════════ */
+:root{
+  --black:#0a0a0a;
+  --off-black:#111111;
+  --dark:#1a1a1a;
+  --mid:#2e2e2e;
+  --border:#3a3a3a;
+  --grey:#666666;
+  --silver:#999999;
+  --light:#cccccc;
+  --off-white:#f0f0f0;
+  --white:#ffffff;
+  --accent:#ffffff;
+  --correct:#ffffff;
+  --wrong:#ffffff;
+  --r:12px;
+}
+
+/* ═══════════════ RESET & BASE ═══════════════ */
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+font-family:‘Barlow’,sans-serif;
+background:var(–black);
+color:var(–white);
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* ═══════════════ HEADER ═══════════════ */
+header{
+background:var(–white);
+color:var(–black);
+padding:3rem 2rem 2.5rem;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+header::after{
+content:’’;
+position:absolute;bottom:0;left:0;right:0;height:4px;
+background:repeating-linear-gradient(90deg,var(–black) 0,var(–black) 8px,transparent 8px,transparent 16px);
+}
+.h-eyebrow{
+font-family:‘JetBrains Mono’,monospace;
+font-size:.65rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+color:var(–grey);margin-bottom:.9rem;
+}
+header h1{
+font-family:‘Bebas Neue’,sans-serif;
+font-size:clamp(3rem,8vw,6rem);
+line-height:.95;letter-spacing:.02em;
+color:var(–black);margin-bottom:.9rem;
+}
+header h1 span{
+display:block;
+-webkit-text-stroke:2px var(–black);
+color:transparent;
+font-size:clamp(2rem,5vw,4rem);
+}
+.h-sub{
+font-size:.9rem;font-weight:500;color:var(–grey);
+max-width:500px;margin:0 auto;line-height:1.6;
+}
+.h-badges{
+display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-top:1.2rem;
+}
+.hbadge{
+font-family:‘JetBrains Mono’,monospace;
+font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+border:1.5px solid var(–black);color:var(–black);
+padding:.25rem .7rem;border-radius:3px;
+}
+
+/* ═══════════════ TABS ═══════════════ */
+.tab-bar{
+display:flex;overflow-x:auto;
+background:var(–off-black);
+border-bottom:2px solid var(–border);
+position:sticky;top:0;z-index:200;
+scrollbar-width:none;
+}
+.tab-bar::-webkit-scrollbar{display:none;}
+.tab-btn{
+flex-shrink:0;padding:.85rem 1.3rem;
+font-family:‘Barlow’,sans-serif;font-size:.8rem;font-weight:700;
+letter-spacing:.05em;text-transform:uppercase;
+color:var(–grey);background:none;border:none;
+border-bottom:3px solid transparent;
+cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.tab-btn:hover{color:var(–light);}
+.tab-btn.on{color:var(–white);border-bottom-color:var(–white);}
+
+/* ═══════════════ PANELS ═══════════════ */
+.panel{display:none;max-width:920px;margin:0 auto;padding:2.2rem 1.4rem 5rem;}
+.panel.on{display:block;animation:fadeup .3s ease both;}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ═══════════════ INTRO BANNER ═══════════════ */
+.intro{
+background:var(–white);color:var(–black);
+border-radius:var(–r);padding:1.4rem 1.6rem;
+margin-bottom:1.8rem;position:relative;overflow:hidden;
+}
+.intro::before{
+content:attr(data-num);
+position:absolute;right:1rem;top:50%;transform:translateY(-50%);
+font-family:‘Bebas Neue’,sans-serif;font-size:7rem;
+color:rgba(0,0,0,.06);line-height:1;pointer-events:none;
+}
+.intro-tag{
+font-family:‘JetBrains Mono’,monospace;
+font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+color:var(–grey);margin-bottom:.5rem;
+}
+.intro h2{font-family:‘Bebas Neue’,sans-serif;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:.03em;color:var(–black);margin-bottom:.4rem;}
+.intro p{font-size:.88rem;line-height:1.62;color:#444;max-width:600px;}
+.intro-meta{display:flex;gap:.6rem;margin-top:.8rem;flex-wrap:wrap;}
+.imeta{font-family:‘JetBrains Mono’,monospace;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1.5px solid #ddd;color:#555;padding:.22rem .6rem;border-radius:3px;}
+
+/* ═══════════════ KNOWLEDGE PILL ═══════════════ */
+.kpill{
+background:var(–dark);border:1px solid var(–border);
+border-radius:var(–r);padding:1rem 1.2rem;margin-bottom:1.4rem;
+display:flex;gap:.8rem;align-items:flex-start;
+}
+.kpill-icon{font-size:1.3rem;flex-shrink:0;margin-top:.05rem;}
+.kpill-body{font-size:.84rem;line-height:1.65;color:var(–light);}
+.kpill-body strong{color:var(–white);}
+.kpill-body .hl{
+display:inline-block;background:var(–white);color:var(–black);
+font-weight:700;padding:.02rem .35rem;border-radius:3px;font-size:.82rem;
+}
+
+/* ═══════════════ SECTION LABEL ═══════════════ */
+.slabel{
+font-family:‘JetBrains Mono’,monospace;
+font-size:.62rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+color:var(–grey);margin-bottom:1rem;margin-top:2rem;
+display:flex;align-items:center;gap:.6rem;
+}
+.slabel::after{content:’’;flex:1;height:1px;background:var(–border);}
+
+/* ═══════════════ CARD ═══════════════ */
+.card{
+background:var(–dark);border:1px solid var(–border);
+border-radius:var(–r);overflow:hidden;margin-bottom:1rem;
+}
+.card-h{
+background:var(–mid);padding:.85rem 1.2rem;
+display:flex;align-items:center;gap:.7rem;
+border-bottom:1px solid var(–border);
+}
+.card-h h3{font-family:‘Barlow’,sans-serif;font-size:.9rem;font-weight:700;color:var(–white);}
+.card-b{padding:1.2rem;}
+
+/* ═══════════════ CHIPS & DROP ZONES ═══════════════ */
+.chip-pool{
+display:flex;flex-wrap:wrap;gap:.45rem;
+padding:.9rem;background:var(–off-black);
+border:2px dashed var(–border);border-radius:10px;
+min-height:52px;margin-bottom:1rem;
+}
+.drop-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1rem;}
+.dzone{
+flex:1;min-width:140px;background:var(–off-black);
+border:2px dashed var(–border);border-radius:10px;
+padding:.8rem;min-height:110px;transition:all .15s;
+}
+.dzone h4{
+font-family:‘JetBrains Mono’,monospace;
+font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+margin-bottom:.65rem;padding-bottom:.35rem;border-bottom:2px solid;
+color:var(–silver);border-color:var(–border);
+}
+.dzone.over{border-color:var(–white);background:#1c1c1c;}
+.dzone.dz-debt h4{color:var(–white);border-color:var(–white);}
+.dzone.dz-equity h4{color:var(–silver);border-color:var(–silver);}
+.dzone.dz-short h4,.dzone.dz-medium h4,.dzone.dz-long h4{color:var(–light);border-color:var(–border);}
+
+.chip{
+display:inline-block;background:var(–mid);border:1.5px solid var(–border);
+border-radius:8px;padding:.38rem .85rem;font-size:.8rem;font-weight:600;
+color:var(–light);cursor:grab;user-select:none;transition:all .15s;
+font-family:‘Barlow’,sans-serif;
+}
+.chip:hover{border-color:var(–white);color:var(–white);transform:translateY(-2px);}
+.chip.dragging{opacity:.2;}
+.chip.ok{border-color:var(–white);background:#1e1e1e;color:var(–white);cursor:default;}
+.chip.no{border-style:dashed;border-color:var(–grey);color:var(–grey);cursor:default;text-decoration:line-through;}
+
+/* ═══════════════ BUTTONS ═══════════════ */
+.btn{
+background:var(–white);color:var(–black);border:none;border-radius:8px;
+padding:.6rem 1.5rem;font-family:‘Barlow’,sans-serif;font-size:.88rem;font-weight:700;
+letter-spacing:.04em;text-transform:uppercase;
+cursor:pointer;transition:all .2s;margin-top:.75rem;margin-right:.4rem;
+}
+.btn:hover{background:var(–off-white);}
+.btn:disabled{opacity:.35;cursor:not-allowed;}
+.btn-outline{
+background:none;border:1.5px solid var(–border);color:var(–silver);
+border-radius:8px;padding:.6rem 1.2rem;font-family:‘Barlow’,sans-serif;
+font-size:.86rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+cursor:pointer;transition:all .2s;margin-top:.75rem;margin-right:.4rem;
+}
+.btn-outline:hover{border-color:var(–white);color:var(–white);}
+.btn-inv{
+background:var(–black);color:var(–white);border:1.5px solid var(–white);
+border-radius:8px;padding:.6rem 1.5rem;font-family:‘Barlow’,sans-serif;
+font-size:.88rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+cursor:pointer;transition:all .2s;margin-top:.75rem;
+}
+.btn-inv:hover{background:#1a1a1a;}
+
+/* ═══════════════ RESULT BARS ═══════════════ */
+.rbar{
+background:var(–off-black);border:1px solid var(–border);
+border-radius:8px;padding:.75rem 1rem;margin-bottom:.45rem;
+display:flex;justify-content:space-between;align-items:center;gap:.5rem;
+}
+.rl{font-size:.8rem;font-weight:600;color:var(–silver);}
+.rv{font-family:‘JetBrains Mono’,monospace;font-size:.95rem;font-weight:700;color:var(–white);}
+.rv.big{font-size:1.15rem;}
+.rv.ok{color:var(–white);}
+.rv.no-c{color:var(–grey);text-decoration:line-through;}
+
+/* ═══════════════ MATCH GAME ═══════════════ */
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:560px){.match-wrap{grid-template-columns:1fr;}}
+.match-col h4{font-family:‘JetBrains Mono’,monospace;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(–grey);margin-bottom:.65rem;}
+.mitem{
+background:var(–off-black);border:1.5px solid var(–border);
+border-radius:9px;padding:.65rem .9rem;margin-bottom:.5rem;
+font-size:.82rem;line-height:1.5;cursor:pointer;transition:all .2s;
+color:var(–light);
+}
+.mitem:hover:not(.done){border-color:var(–silver);}
+.mitem.sel-t{border-color:var(–white);background:#1c1c1c;color:var(–white);}
+.mitem.sel-d{border-color:var(–silver);background:#181818;color:var(–silver);}
+.mitem.done{border-color:var(–white);background:#1a1a1a;color:var(–white);cursor:default;
+position:relative;padding-left:2rem;}
+.mitem.done::before{content:‘✓’;position:absolute;left:.7rem;color:var(–white);font-weight:700;}
+.mitem.flash-no{border-color:var(–grey);background:#111;color:var(–grey);animation:shake .35s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}
+}
+
+/* ═══════════════ PROGRESS ═══════════════ */
+.prog-row{display:flex;justify-content:space-between;margin-bottom:.35rem;}
+.prog-lbl{font-family:‘JetBrains Mono’,monospace;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(–grey);}
+.prog-num{font-family:‘JetBrains Mono’,monospace;font-size:.62rem;font-weight:700;color:var(–white);}
+.prog-bar{height:4px;background:var(–border);border-radius:2px;margin-bottom:1.4rem;overflow:hidden;}
+.prog-fill{height:100%;background:var(–white);border-radius:2px;transition:width .45s ease;}
+
+/* ═══════════════ P&L BUILDER ═══════════════ */
+.pl-pool{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.2rem;}
+.pl-slots{display:flex;flex-direction:column;gap:.45rem;}
+.pl-slot{
+background:var(–off-black);border:2px dashed var(–border);
+border-radius:9px;padding:.65rem 1rem;min-height:46px;
+display:flex;align-items:center;gap:.8rem;transition:all .15s;
+}
+.pl-slot.over{border-color:var(–white);background:#141414;}
+.pl-slot.filled{border-style:solid;border-color:var(–white);}
+.pl-slot.ok-slot{border-color:var(–white);}
+.pl-slot.no-slot{border-color:var(–grey);border-style:dashed;}
+.pl-slot-num{
+font-family:‘JetBrains Mono’,monospace;font-size:.68rem;font-weight:700;
+color:var(–grey);flex-shrink:0;width:20px;text-align:center;
+}
+.pl-slot-hint{font-size:.75rem;color:var(–grey);font-style:italic;}
+.sep-line{
+font-family:‘JetBrains Mono’,monospace;font-size:.7rem;font-weight:700;
+color:var(–grey);letter-spacing:.1em;padding:.2rem 1rem;
+}
+
+/* ═══════════════ QUIZ ═══════════════ */
+.qblock{
+background:var(–dark);border:1px solid var(–border);
+border-radius:var(–r);padding:1.2rem 1.3rem;margin-bottom:.85rem;
+}
+.qnum{font-family:‘JetBrains Mono’,monospace;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(–grey);margin-bottom:.35rem;}
+.qtxt{font-family:‘Barlow’,sans-serif;font-size:.96rem;font-weight:700;color:var(–white);line-height:1.45;margin-bottom:.9rem;}
+.opts{display:flex;flex-direction:column;gap:.4rem;}
+.opt{
+background:var(–off-black);border:1.5px solid var(–border);
+border-radius:8px;padding:.58rem .95rem;font-size:.84rem;
+cursor:pointer;transition:all .2s;text-align:left;
+font-family:‘Barlow’,sans-serif;color:var(–light);
+}
+.opt:hover:not(.locked){border-color:var(–white);color:var(–white);}
+.opt.sel{border-color:var(–white);background:#1c1c1c;color:var(–white);font-weight:600;}
+.opt.correct{border-color:var(–white)!important;background:#1a1a1a!important;color:var(–white);font-weight:700;}
+.opt.correct::after{content:’ ✓’;font-weight:900;}
+.opt.wrong{border-color:var(–grey)!important;background:#111!important;color:var(–grey);text-decoration:line-through;}
+.opt.locked{pointer-events:none;}
+.qfb{display:none;margin-top:.7rem;padding:.65rem .95rem;border-radius:8px;font-size:.83rem;line-height:1.5;}
+.qfb.show{display:block;}
+.qfb.ok{background:#1a1a1a;border:1px solid var(–white);color:var(–white);}
+.qfb.bad{background:#111;border:1px solid var(–grey);color:var(–silver);}
+
+/* ═══════════════ SCENARIO CARDS ═══════════════ */
+.scen{
+background:var(–dark);border:1px solid var(–border);
+border-radius:var(–r);margin-bottom:1rem;overflow:hidden;
+}
+.scen-head{background:var(–white);color:var(–black);padding:.9rem 1.2rem;}
+.scen-head h4{font-family:‘Bebas Neue’,sans-serif;font-size:1.3rem;letter-spacing:.04em;margin-bottom:.1rem;}
+.scen-head .stag{font-size:.72rem;color:#666;font-family:‘JetBrains Mono’,monospace;letter-spacing:.06em;}
+.scen-body{padding:1rem 1.2rem;}
+.scen-body p{font-size:.85rem;line-height:1.62;color:var(–light);margin-bottom:.9rem;}
+.scen-choices{display:flex;gap:.45rem;flex-wrap:wrap;margin-bottom:.8rem;}
+.schoice{
+border:1.5px solid var(–border);background:var(–off-black);
+border-radius:8px;padding:.38rem .95rem;font-size:.8rem;font-weight:700;
+letter-spacing:.04em;text-transform:uppercase;
+cursor:pointer;font-family:‘Barlow’,sans-serif;color:var(–silver);transition:all .2s;
+}
+.schoice:hover{border-color:var(–white);color:var(–white);}
+.schoice.active{border-color:var(–white);background:#1a1a1a;color:var(–white);}
+.scen-reveal{
+display:none;padding:.8rem 1rem;border-radius:9px;
+background:var(–off-black);border:1px solid var(–border);
+font-size:.83rem;line-height:1.6;color:var(–light);
+border-left:3px solid var(–white);
+}
+.scen-reveal.show{display:block;}
+.scen-reveal strong{color:var(–white);}
+
+/* ═══════════════ CALC GRID ═══════════════ */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1rem;}
+@media(max-width:500px){.calc-grid{grid-template-columns:1fr;}}
+.ig label{display:block;font-family:‘JetBrains Mono’,monospace;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(–grey);margin-bottom:.3rem;}
+.ig input,.ig select{
+width:100%;background:var(–off-black);border:1.5px solid var(–border);
+border-radius:8px;padding:.55rem .85rem;font-family:‘JetBrains Mono’,monospace;
+font-size:.9rem;color:var(–white);outline:none;transition:border-color .2s;
+}
+.ig input:focus,.ig select:focus{border-color:var(–white);}
+.ig input::placeholder{color:var(–grey);}
+
+/* ═══════════════ TRUE/FALSE BUZZER ═══════════════ */
+.buzzer-card{
+background:var(–white);border-radius:var(–r);padding:2rem;
+text-align:center;margin-bottom:1.5rem;position:relative;min-height:200px;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.bq-num{font-family:‘JetBrains Mono’,monospace;font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(–grey);margin-bottom:.8rem;}
+.bq-txt{font-family:‘Bebas Neue’,sans-serif;font-size:clamp(1.4rem,4vw,2.2rem);letter-spacing:.03em;color:var(–black);line-height:1.2;margin-bottom:.5rem;}
+.bq-context{font-size:.82rem;color:#666;margin-bottom:1.5rem;line-height:1.5;}
+.buzzer-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.b-true,.b-false{
+border:3px solid var(–black);border-radius:10px;
+padding:1rem 2.5rem;font-family:‘Bebas Neue’,sans-serif;
+font-size:1.8rem;letter-spacing:.05em;cursor:pointer;
+transition:all .15s;min-width:130px;
+}
+.b-true{background:var(–black);color:var(–white);}
+.b-true:hover{background:#222;transform:scale(1.04);}
+.b-false{background:var(–white);color:var(–black);}
+.b-false:hover{background:var(–off-white);transform:scale(1.04);}
+.b-true.correct-ans,.b-false.correct-ans{box-shadow:0 0 0 4px var(–black);}
+.bq-result{
+display:none;padding:.8rem 1.4rem;border-radius:9px;
+font-size:.88rem;font-weight:600;line-height:1.5;
+margin-top:1.2rem;max-width:500px;
+}
+.bq-result.show{display:block;}
+.bq-result.ok-r{background:var(–black);color:var(–white);border:2px solid var(–black);}
+.bq-result.no-r{background:#f0f0f0;color:#444;border:2px solid #ddd;}
+.buzz-score-row{display:flex;justify-content:space-between;margin-bottom:.3rem;}
+.buzz-score{font-family:‘JetBrains Mono’,monospace;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(–grey);}
+.buzz-score span{color:var(–white);}
+.skip-btn{background:none;border:1.5px solid var(–border);color:var(–grey);border-radius:7px;padding:.4rem 1rem;font-family:‘Barlow’,sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:.6rem;}
+.skip-btn:hover{border-color:var(–silver);color:var(–silver);}
+.buzzer-nav{display:flex;gap:.6rem;justify-content:center;margin-top:1.2rem;}
+
+/* ═══════════════ SCOREBOARD ═══════════════ */
+.scoreboard{
+display:none;background:var(–white);color:var(–black);
+border-radius:var(–r);padding:2rem;text-align:center;margin-top:1.2rem;
+}
+.scoreboard.show{display:block;}
+.sb-big{font-family:‘Bebas Neue’,sans-serif;font-size:5rem;letter-spacing:.04em;line-height:1;}
+.sb-label{font-family:‘JetBrains Mono’,monospace;font-size:.65rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(–grey);margin-top:.2rem;}
+.sb-msg{font-size:.9rem;font-weight:600;color:#444;margin-top:.8rem;line-height:1.6;max-width:400px;margin-left:auto;margin-right:auto;}
+
+/* ═══════════════ TOAST ═══════════════ */
+.toast{
+position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);
+background:var(–white);color:var(–black);
+border-radius:9px;padding:.65rem 1.4rem;
+font-family:‘Barlow’,sans-serif;font-size:.88rem;font-weight:700;
+letter-spacing:.04em;transition:transform .3s ease;
+z-index:999;pointer-events:none;white-space:nowrap;
+box-shadow:0 4px 24px rgba(0,0,0,.5);
+}
+.toast.up{transform:translateX(-50%) translateY(0);}
+.toast.bad-t{background:var(–off-black);color:var(–silver);border:1px solid var(–border);}
+
+/* ═══════════════ GEARING SLIDER ═══════════════ */
+.gear-wrap{display:flex;flex-direction:column;gap:1rem;}
+.gear-item{
+background:var(–off-black);border:1px solid var(–border);
+border-radius:10px;padding:1rem 1.2rem;
+}
+.gear-item label{display:flex;justify-content:space-between;align-items:center;margin-bottom:.7rem;font-size:.85rem;font-weight:600;color:var(–light);}
+.gear-item label span{font-family:‘JetBrains Mono’,monospace;font-size:.85rem;color:var(–white);}
+input[type=range]{
+width:100%;height:4px;
+-webkit-appearance:none;background:var(–border);border-radius:2px;outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+-webkit-appearance:none;width:18px;height:18px;
+background:var(–white);border-radius:50%;cursor:pointer;border:2px solid var(–black);
+}
+input[type=range]::-moz-range-thumb{
+width:18px;height:18px;background:var(–white);border-radius:50%;cursor:pointer;border:2px solid var(–black);
+}
+.gear-verdict{
+background:var(–dark);border:1px solid var(–border);
+border-radius:10px;padding:1rem 1.2rem;margin-top:.8rem;font-size:.84rem;line-height:1.6;color:var(–light);
+}
+.gear-verdict strong{color:var(–white);}
+.gear-bar-wrap{height:20px;background:var(–border);border-radius:4px;overflow:hidden;margin:.5rem 0;}
+.gear-bar{height:100%;background:var(–white);border-radius:4px;transition:width .4s ease;}
+
+/* ═══════════════ FINANCIAL SYSTEM MAP ═══════════════ */
+.sys-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+@media(max-width:520px){.sys-grid{grid-template-columns:1fr;}}
+.sys-box{
+background:var(–off-black);border:1.5px dashed var(–border);
+border-radius:10px;padding:.9rem 1rem;min-height:90px;transition:all .15s;
+}
+.sys-box.over{border-color:var(–white);border-style:solid;}
+.sys-box.filled{border-style:solid;border-color:var(–white);}
+.sys-box h4{font-family:‘JetBrains Mono’,monospace;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(–silver);margin-bottom:.6rem;}
+.sys-box .examples{display:flex;flex-wrap:wrap;gap:.3rem;}
+.sys-pool{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem;padding:.8rem;background:var(–off-black);border:2px dashed var(–border);border-radius:10px;min-height:50px;}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="h-eyebrow">MOD010837 · Lecture 7 · Group Work</div>
+  <h1>Financial<span>Management & Markets</span></h1>
+  <p class="h-sub">6 activities. Zero knowledge needed. Learn everything by doing it together.</p>
+  <div class="h-badges">
+    <span class="hbadge">⏱ 90 min total</span>
+    <span class="hbadge">👥 Groups of 3–4</span>
+    <span class="hbadge">✦ No essays</span>
+    <span class="hbadge">✦ Hands-on only</span>
+  </div>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn on" onclick="goTab(1,this)">① Sort It</button>
+  <button class="tab-btn" onclick="goTab(2,this)">② Map It</button>
+  <button class="tab-btn" onclick="goTab(3,this)">③ Build the P&L</button>
+  <button class="tab-btn" onclick="goTab(4,this)">④ IPO Maths</button>
+  <button class="tab-btn" onclick="goTab(5,this)">⑤ Advise the CFO</button>
+  <button class="tab-btn" onclick="goTab(6,this)">⑥ Buzzer Round</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ACTIVITY 1 — SORT IT
+══════════════════════════════════════════ -->
+
+<div class="panel on" id="p1">
+  <div class="intro" data-num="1">
+    <div class="intro-tag">Activity 1 of 6</div>
+    <h2>Sort It Out</h2>
+    <p>Where does money come from? Every business needs finance. It can come from <em>borrowing</em> (debt) or from <em>investment</em> (equity) — and it can last a short time or forever. Drag the cards to find out which is which.</p>
+    <div class="intro-meta"><span class="imeta">⏱ 15 min</span><span class="imeta">👥 Team</span><span class="imeta">✦ Drag & Drop</span></div>
+  </div>
+
+  <div class="kpill">
+    <span class="kpill-icon">💡</span>
+    <div class="kpill-body">
+      <strong>Debt</strong> = borrowed money. Must be <span class="hl">repaid</span>. Interest is a <span class="hl">legal obligation</span> — you pay it whether you make profit or not. &nbsp;|&nbsp;
+      <strong>Equity</strong> = owner's money. No mandatory repayment. Dividends are <span class="hl">optional</span> — paid from profits, not legally required.
+    </div>
+  </div>
+
+  <div class="slabel">Part A — Debt or Equity?</div>
+  <div class="card">
+    <div class="card-h"><h3>🃏 Drag each card → Debt or Equity</h3></div>
+    <div class="card-b">
+      <div class="chip-pool" id="pool1a">
+        <div class="chip" draggable="true" data-ans="debt">Bank Loan</div>
+        <div class="chip" draggable="true" data-ans="equity">Share Issue (IPO)</div>
+        <div class="chip" draggable="true" data-ans="debt">Debenture</div>
+        <div class="chip" draggable="true" data-ans="equity">Retained Earnings</div>
+        <div class="chip" draggable="true" data-ans="debt">Mortgage</div>
+        <div class="chip" draggable="true" data-ans="equity">Venture Capital</div>
+        <div class="chip" draggable="true" data-ans="debt">Bank Overdraft</div>
+        <div class="chip" draggable="true" data-ans="debt">Bond</div>
+        <div class="chip" draggable="true" data-ans="equity">Sale of Assets</div>
+        <div class="chip" draggable="true" data-ans="debt">Trade Credit</div>
+      </div>
+      <div class="drop-row">
+        <div class="dzone dz-debt" id="dz-debt" data-col="debt"><h4>💳 Debt — Borrowed Money</h4></div>
+        <div class="dzone dz-equity" id="dz-equity" data-col="equity"><h4>📈 Equity — Owner's Capital</h4></div>
+      </div>
+      <button class="btn" onclick="checkDrop('1a',['dz-debt','dz-equity'])">✓ Check</button>
+      <button class="btn-outline" onclick="resetDrop('1a','pool1a',['dz-debt','dz-equity'])">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="slabel">Part B — How Long Does It Last?</div>
+  <div class="kpill">
+    <span class="kpill-icon">⏱</span>
+    <div class="kpill-body">
+      <strong>Short-term</strong> (days–months): overdraft, trade credit, debt factoring &nbsp;|&nbsp;
+      <strong>Medium-term</strong> (1–5 years): leasing, hire purchase, medium loans &nbsp;|&nbsp;
+      <strong>Long-term/Permanent</strong> (5+ years): share issue, mortgage, debentures, grants
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>⏳ Drag each card → Short, Medium, or Long-term</h3></div>
+    <div class="card-b">
+      <div class="chip-pool" id="pool1b">
+        <div class="chip" draggable="true" data-ans="short">Bank Overdraft</div>
+        <div class="chip" draggable="true" data-ans="short">Trade Credit</div>
+        <div class="chip" draggable="true" data-ans="short">Debt Factoring</div>
+        <div class="chip" draggable="true" data-ans="medium">Leasing</div>
+        <div class="chip" draggable="true" data-ans="medium">Hire Purchase</div>
+        <div class="chip" draggable="true" data-ans="medium">Medium-term Loan</div>
+        <div class="chip" draggable="true" data-ans="long">Share Issue</div>
+        <div class="chip" draggable="true" data-ans="long">Mortgage</div>
+        <div class="chip" draggable="true" data-ans="long">Debenture</div>
+        <div class="chip" draggable="true" data-ans="long">Grant</div>
+      </div>
+      <div class="drop-row">
+        <div class="dzone dz-short" id="dz-short" data-col="short"><h4>⚡ Short-term</h4></div>
+        <div class="dzone dz-medium" id="dz-medium" data-col="medium"><h4>⏳ Medium-term</h4></div>
+        <div class="dzone dz-long" id="dz-long" data-col="long"><h4>🏛 Long-term</h4></div>
+      </div>
+      <button class="btn" onclick="checkDrop('1b',['dz-short','dz-medium','dz-long'])">✓ Check</button>
+      <button class="btn-outline" onclick="resetDrop('1b','pool1b',['dz-short','dz-medium','dz-long'])">↺ Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ACTIVITY 2 — MAP THE FINANCIAL SYSTEM
+══════════════════════════════════════════ -->
+
+<div class="panel" id="p2">
+  <div class="intro" data-num="2">
+    <div class="intro-tag">Activity 2 of 6</div>
+    <h2>Map the Financial System</h2>
+    <p>The financial system is the network that connects people who <em>have</em> money with people who <em>need</em> it. It has 4 parts. Drag each example into the correct category — then match the key terms.</p>
+    <div class="intro-meta"><span class="imeta">⏱ 15 min</span><span class="imeta">👥 Team</span><span class="imeta">✦ Drag + Match</span></div>
+  </div>
+
+  <div class="kpill">
+    <span class="kpill-icon">🌐</span>
+    <div class="kpill-body">
+      The financial system = <span class="hl">Institutions</span> (e.g. banks) + <span class="hl">Markets</span> (e.g. stock market) + <span class="hl">Instruments</span> (e.g. shares, bonds) + <span class="hl">Services</span> (e.g. insurance, brokerage).
+      All four work together so businesses can raise finance and investors can earn returns.
+    </div>
+  </div>
+
+  <div class="slabel">Part A — Drop each example into the right box</div>
+  <div class="card">
+    <div class="card-h"><h3>🗺 Drag examples → correct category</h3></div>
+    <div class="card-b">
+      <div class="sys-pool" id="sysPool">
+        <div class="chip" draggable="true" data-sys="inst">Barclays Bank</div>
+        <div class="chip" draggable="true" data-sys="mkt">Stock Exchange</div>
+        <div class="chip" draggable="true" data-sys="inst">Insurance Company</div>
+        <div class="chip" draggable="true" data-sys="instr">Shares</div>
+        <div class="chip" draggable="true" data-sys="instr">Bonds</div>
+        <div class="chip" draggable="true" data-sys="mkt">Forex Market</div>
+        <div class="chip" draggable="true" data-sys="svc">Financial Advice</div>
+        <div class="chip" draggable="true" data-sys="svc">Brokerage</div>
+        <div class="chip" draggable="true" data-sys="inst">Investment Fund</div>
+        <div class="chip" draggable="true" data-sys="instr">Options &amp; Futures</div>
+        <div class="chip" draggable="true" data-sys="mkt">Bond Market</div>
+        <div class="chip" draggable="true" data-sys="svc">Insurance</div>
+      </div>
+      <div class="sys-grid">
+        <div class="sys-box" id="sys-inst" data-sys="inst" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="sysDrop(event,this)">
+          <h4>🏦 Institutions</h4>
+          <div class="examples"></div>
+        </div>
+        <div class="sys-box" id="sys-mkt" data-sys="mkt" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="sysDrop(event,this)">
+          <h4>📊 Markets</h4>
+          <div class="examples"></div>
+        </div>
+        <div class="sys-box" id="sys-instr" data-sys="instr" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="sysDrop(event,this)">
+          <h4>🧾 Instruments</h4>
+          <div class="examples"></div>
+        </div>
+        <div class="sys-box" id="sys-svc" data-sys="svc" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="sysDrop(event,this)">
+          <h4>⚙️ Services</h4>
+          <div class="examples"></div>
+        </div>
+      </div>
+      <button class="btn" onclick="checkSys()">✓ Check</button>
+      <button class="btn-outline" onclick="resetSys()">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="slabel">Part B — Primary vs Secondary Market</div>
+  <div class="kpill">
+    <span class="kpill-icon">💡</span>
+    <div class="kpill-body">
+      <strong>Primary market</strong>: NEW securities issued. Company sells shares directly → <span class="hl">company gets the money</span>. Example: IPO.<br>
+      <strong>Secondary market</strong>: EXISTING shares traded between investors → <span class="hl">company gets nothing</span>. Example: buying Apple shares on the stock exchange today.
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>🔗 Click term → then click its match</h3></div>
+    <div class="card-b">
+      <div class="prog-row"><span class="prog-lbl">Matched</span><span class="prog-num" id="m2cnt">0 / 8</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="m2bar" style="width:0%"></div></div>
+      <div class="match-wrap">
+        <div>
+          <h4>Term</h4>
+          <div class="mitem term-i" data-mid="1" onclick="pickT(this)">IPO</div>
+          <div class="mitem term-i" data-mid="2" onclick="pickT(this)">Underwriter</div>
+          <div class="mitem term-i" data-mid="3" onclick="pickT(this)">Market cap</div>
+          <div class="mitem term-i" data-mid="4" onclick="pickT(this)">Primary market</div>
+          <div class="mitem term-i" data-mid="5" onclick="pickT(this)">Secondary market</div>
+          <div class="mitem term-i" data-mid="6" onclick="pickT(this)">Gearing</div>
+          <div class="mitem term-i" data-mid="7" onclick="pickT(this)">Debenture</div>
+          <div class="mitem term-i" data-mid="8" onclick="pickT(this)">Retained earnings</div>
+        </div>
+        <div>
+          <h4>Definition</h4>
+          <div class="mitem def-i" data-mid="5" onclick="pickD(this)">Where existing shares are traded between investors — the company gets no new money</div>
+          <div class="mitem def-i" data-mid="8" onclick="pickD(this)">Profits kept inside the business instead of paid to shareholders</div>
+          <div class="mitem def-i" data-mid="3" onclick="pickD(this)">Total shares outstanding × share price — shows total company value</div>
+          <div class="mitem def-i" data-mid="2" onclick="pickD(this)">Investment bank that runs the IPO, sets the price, and takes a fee</div>
+          <div class="mitem def-i" data-mid="1" onclick="pickD(this)">When a private company sells shares to the public for the first time</div>
+          <div class="mitem def-i" data-mid="7" onclick="pickD(this)">Unsecured long-term corporate debt — riskier than a bond</div>
+          <div class="mitem def-i" data-mid="4" onclick="pickD(this)">Where new securities are issued — the company receives the money raised</div>
+          <div class="mitem def-i" data-mid="6" onclick="pickD(this)">The ratio of debt to equity in a company's capital structure</div>
+        </div>
+      </div>
+      <button class="btn-outline" onclick="resetMatch2()">↺ Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ACTIVITY 3 — BUILD THE P&L
+══════════════════════════════════════════ -->
+
+<div class="panel" id="p3">
+  <div class="intro" data-num="3">
+    <div class="intro-tag">Activity 3 of 6</div>
+    <h2>Build the Profit &amp; Loss</h2>
+    <p>The P&L (Income Statement) shows how a business made — or lost — money. Every line has a specific place. Drag them into order, then plug in real numbers to see how interest and dividends work differently.</p>
+    <div class="intro-meta"><span class="imeta">⏱ 15 min</span><span class="imeta">👥 Team</span><span class="imeta">✦ Drag + Calculate</span></div>
+  </div>
+
+  <div class="kpill">
+    <span class="kpill-icon">📊</span>
+    <div class="kpill-body">
+      <strong>Interest</strong> on a loan is a <span class="hl">finance cost</span> — it appears BELOW operating profit in the P&L. Why? Because it comes from a <em>financing decision</em>, not from running the business.<br>
+      <strong>Dividends</strong> do NOT appear in the P&L at all — they come out of retained earnings on the balance sheet.
+    </div>
+  </div>
+
+  <div class="slabel">Part A — Drag the P&L lines into the correct order</div>
+  <div class="card">
+    <div class="card-h"><h3>📋 Build the P&L — drag into position 1 → 7</h3></div>
+    <div class="card-b">
+      <div class="pl-pool" id="plPool">
+        <div class="chip" draggable="true" data-plid="revenue">Revenue (Sales)</div>
+        <div class="chip" draggable="true" data-plid="cos">Cost of Sales</div>
+        <div class="chip" draggable="true" data-plid="gp">= Gross Profit</div>
+        <div class="chip" draggable="true" data-plid="opex">Operating Expenses</div>
+        <div class="chip" draggable="true" data-plid="op">= Operating Profit</div>
+        <div class="chip" draggable="true" data-plid="fc">Finance Costs (Interest)</div>
+        <div class="chip" draggable="true" data-plid="np">= Net Profit before Tax</div>
+      </div>
+      <div class="pl-slots" id="plSlots">
+        <div class="pl-slot" id="ps1" data-ex="revenue" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="plDrop(event,this)"><span class="pl-slot-num">1</span><span class="pl-slot-hint">Start of P&L…</span></div>
+        <div class="sep-line">− minus</div>
+        <div class="pl-slot" id="ps2" data-ex="cos" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="plDrop(event,this)"><span class="pl-slot-num">2</span><span class="pl-slot-hint">What did it cost to make/buy?</span></div>
+        <div class="sep-line">↓</div>
+        <div class="pl-slot" id="ps3" data-ex="gp" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="plDrop(event,this)"><span class="pl-slot-num">3</span><span class="pl-slot-hint">After direct costs…</span></div>
+        <div class="sep-line">− minus</div>
+        <div class="pl-slot" id="ps4" data-ex="opex" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="plDrop(event,this)"><span class="pl-slot-num">4</span><span class="pl-slot-hint">Rent, salaries, marketing…</span></div>
+        <div class="sep-line">↓</div>
+        <div class="pl-slot" id="ps5" data-ex="op" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="plDrop(event,this)"><span class="pl-slot-num">5</span><span class="pl-slot-hint">Core business profit…</span></div>
+        <div class="sep-line">− minus (financing, not operations)</div>
+        <div class="pl-slot" id="ps6" data-ex="fc" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="plDrop(event,this)"><span class="pl-slot-num">6</span><span class="pl-slot-hint">This comes from borrowing money…</span></div>
+        <div class="sep-line">↓</div>
+        <div class="pl-slot" id="ps7" data-ex="np" ondragover="dzOver(event,this)" ondragleave="dzLeave(this)" ondrop="plDrop(event,this)"><span class="pl-slot-num">7</span><span class="pl-slot-hint">Bottom line…</span></div>
+      </div>
+      <button class="btn" onclick="checkPL()">✓ Check Order</button>
+      <button class="btn-outline" onclick="resetPL()">↺ Reset</button>
+      <div id="plFb" style="display:none;margin-top:.9rem;padding:.8rem 1rem;border-radius:9px;font-size:.84rem;line-height:1.5;"></div>
+    </div>
+  </div>
+
+  <div class="slabel">Part B — Calculate with real numbers</div>
+  <div class="kpill">
+    <span class="kpill-icon">🧮</span>
+    <div class="kpill-body">
+      Company data: <strong>Revenue £200m · Cost of Sales £80m · Operating Expenses £40m · Borrowed £50m at 6%</strong><br>
+      Enter the numbers and watch the P&L build. Where does the interest appear?
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>🔢 Enter the numbers — P&L calculates live</h3></div>
+    <div class="card-b">
+      <div class="calc-grid">
+        <div class="ig"><label>Revenue (£m)</label><input type="number" id="plRev" placeholder="200" oninput="calcPL()"></div>
+        <div class="ig"><label>Cost of Sales (£m)</label><input type="number" id="plCos" placeholder="80" oninput="calcPL()"></div>
+        <div class="ig"><label>Operating Expenses (£m)</label><input type="number" id="plOpex" placeholder="40" oninput="calcPL()"></div>
+        <div class="ig"><label>Loan Amount (£m)</label><input type="number" id="plLoan" placeholder="50" oninput="calcPL()"></div>
+        <div class="ig"><label>Interest Rate (%)</label><input type="number" id="plRate" placeholder="6" oninput="calcPL()"></div>
+      </div>
+      <div class="rbar"><span class="rl">Gross Profit</span><span class="rv" id="r_gp">—</span></div>
+      <div class="rbar"><span class="rl">Operating Profit</span><span class="rv" id="r_op">—</span></div>
+      <div class="rbar"><span class="rl">Finance Cost (Interest — below operating profit)</span><span class="rv" id="r_fc">—</span></div>
+      <div class="rbar"><span class="rl">Net Profit before Tax</span><span class="rv big" id="r_np">—</span></div>
+      <div id="divNote" style="display:none;margin-top:.8rem;background:var(--off-black);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;font-size:.82rem;color:var(--silver);line-height:1.5;">
+        💡 <strong style="color:var(--white);">Dividends don't appear here.</strong> If the company pays 100m shares × £0.10 = £10m dividend, this comes from retained earnings on the balance sheet — not from the P&L.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ACTIVITY 4 — IPO MATHS
+══════════════════════════════════════════ -->
+
+<div class="panel" id="p4">
+  <div class="intro" data-num="4">
+    <div class="intro-tag">Activity 4 of 6</div>
+    <h2>IPO Maths Lab</h2>
+    <p>An IPO is when a private company sells shares to the public for the first time (primary market). The money raised goes to the company — minus the fees. Calculate how much they actually get.</p>
+    <div class="intro-meta"><span class="imeta">⏱ 15 min</span><span class="imeta">👥 Team</span><span class="imeta">✦ Calculate</span></div>
+  </div>
+
+  <div class="kpill">
+    <span class="kpill-icon">🧮</span>
+    <div class="kpill-body">
+      <strong>Gross Proceeds</strong> = Shares Issued × IPO Price per Share<br>
+      <strong>Underwriting Fee</strong> = Gross Proceeds × Fee % (paid to the investment bank)<br>
+      <strong style="color:var(--white);">Net Proceeds</strong> = Gross − Underwriting Fee − Other Expenses<br>
+      <strong>Market Cap</strong> = Total Shares Outstanding × Post-IPO Share Price
+    </div>
+  </div>
+
+  <div class="slabel">Step 1 — Work it out on paper, then check</div>
+  <div class="card">
+    <div class="card-h" style="background:var(--mid);"><h3 style="color:var(--white);">🏢 Tech Innovations Inc.</h3></div>
+    <div class="card-b">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:1rem;font-size:.82rem;">
+        <div class="rbar"><span class="rl">Shares issued</span><span class="rv">10,000,000</span></div>
+        <div class="rbar"><span class="rl">IPO price/share</span><span class="rv">$15</span></div>
+        <div class="rbar"><span class="rl">Underwriting fee</span><span class="rv">7%</span></div>
+        <div class="rbar"><span class="rl">Other expenses</span><span class="rv">$2,000,000</span></div>
+      </div>
+      <div class="calc-grid">
+        <div class="ig"><label>Your Gross Proceeds ($)</label><input type="number" id="ag" placeholder="calculate first…"></div>
+        <div class="ig"><label>Your Underwriting Fee ($)</label><input type="number" id="au" placeholder="calculate first…"></div>
+        <div class="ig" style="grid-column:span 2;"><label>Your Net Proceeds ($)</label><input type="number" id="an" placeholder="calculate first…"></div>
+      </div>
+      <button class="btn" onclick="checkIPO('a',10000000,15,0.07,2000000)">✓ Check</button>
+      <button class="btn-outline" onclick="revIPO('a',10000000,15,0.07,2000000)">👁 Reveal</button>
+      <div id="ares" style="display:none;margin-top:.9rem;">
+        <div class="rbar"><span class="rl">Gross Proceeds</span><span class="rv" id="ar1">—</span></div>
+        <div class="rbar"><span class="rl">Underwriting Fee (7%)</span><span class="rv" id="ar2">—</span></div>
+        <div class="rbar"><span class="rl">Net Proceeds to Firm</span><span class="rv big" id="ar3">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h" style="background:var(--mid);"><h3 style="color:var(--white);">🌿 Green Energy Corp.</h3></div>
+    <div class="card-b">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;margin-bottom:1rem;">
+        <div class="rbar"><span class="rl">Shares issued</span><span class="rv">5,000,000</span></div>
+        <div class="rbar"><span class="rl">IPO price/share</span><span class="rv">$20</span></div>
+        <div class="rbar"><span class="rl">Underwriting fee</span><span class="rv">5%</span></div>
+        <div class="rbar"><span class="rl">Other expenses</span><span class="rv">$1,500,000</span></div>
+      </div>
+      <div class="calc-grid">
+        <div class="ig"><label>Your Gross Proceeds ($)</label><input type="number" id="bg" placeholder="calculate first…"></div>
+        <div class="ig"><label>Your Underwriting Fee ($)</label><input type="number" id="bu" placeholder="calculate first…"></div>
+        <div class="ig" style="grid-column:span 2;"><label>Your Net Proceeds ($)</label><input type="number" id="bn" placeholder="calculate first…"></div>
+      </div>
+      <button class="btn" onclick="checkIPO('b',5000000,20,0.05,1500000)">✓ Check</button>
+      <button class="btn-outline" onclick="revIPO('b',5000000,20,0.05,1500000)">👁 Reveal</button>
+      <div id="bres" style="display:none;margin-top:.9rem;">
+        <div class="rbar"><span class="rl">Gross Proceeds</span><span class="rv" id="br1">—</span></div>
+        <div class="rbar"><span class="rl">Underwriting Fee (5%)</span><span class="rv" id="br2">—</span></div>
+        <div class="rbar"><span class="rl">Net Proceeds to Firm</span><span class="rv big" id="br3">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slabel">Step 2 — Design your group's own IPO</div>
+  <div class="card">
+    <div class="card-h"><h3>🚀 Your Group's IPO — all figures calculate live</h3></div>
+    <div class="card-b">
+      <div class="calc-grid">
+        <div class="ig"><label>Company Name</label><input type="text" id="cn" placeholder="e.g. AquaTech Plc" style="font-family:'Barlow',sans-serif;"></div>
+        <div class="ig"><label>Industry</label><input type="text" id="ci" placeholder="e.g. Clean Energy" style="font-family:'Barlow',sans-serif;"></div>
+        <div class="ig"><label>New Shares to Issue</label><input type="number" id="cs" placeholder="e.g. 8000000" oninput="calcOwn()"></div>
+        <div class="ig"><label>IPO Price/Share ($)</label><input type="number" id="cp" placeholder="e.g. 25" oninput="calcOwn()"></div>
+        <div class="ig"><label>Underwriting Fee (%)</label><input type="number" id="cf" placeholder="e.g. 6" oninput="calcOwn()"></div>
+        <div class="ig"><label>Other Expenses ($)</label><input type="number" id="ce" placeholder="e.g. 2000000" oninput="calcOwn()"></div>
+        <div class="ig"><label>Existing Shares</label><input type="number" id="ces" placeholder="e.g. 20000000" oninput="calcOwn()"></div>
+        <div class="ig"><label>Post-IPO Price ($)</label><input type="number" id="cpp" placeholder="e.g. 28" oninput="calcOwn()"></div>
+      </div>
+      <div class="rbar"><span class="rl">Gross Proceeds</span><span class="rv" id="cr1">—</span></div>
+      <div class="rbar"><span class="rl">Underwriting Fee</span><span class="rv" id="cr2">—</span></div>
+      <div class="rbar"><span class="rl">Net Proceeds to Firm</span><span class="rv big" id="cr3">—</span></div>
+      <div class="rbar"><span class="rl">Total Shares After IPO</span><span class="rv" id="cr4">—</span></div>
+      <div class="rbar"><span class="rl">Market Capitalisation</span><span class="rv big" id="cr5">—</span></div>
+      <p style="font-size:.76rem;color:var(--grey);margin-top:.6rem;">💡 Bonus: If your post-IPO price rises 20%, what would the new market cap be?</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ACTIVITY 5 — ADVISE THE CFO
+══════════════════════════════════════════ -->
+
+<div class="panel" id="p5">
+  <div class="intro" data-num="5">
+    <div class="intro-tag">Activity 5 of 6</div>
+    <h2>Advise the CFO</h2>
+    <p>You are now financial advisors. Three real companies, three real problems. Your group debates the options, picks a recommendation, then reveals what the experts say. There is no penalty for being wrong — the debate is the learning.</p>
+    <div class="intro-meta"><span class="imeta">⏱ 15 min</span><span class="imeta">👥 Team debate</span><span class="imeta">✦ No wrong answer without reason</span></div>
+  </div>
+
+  <div class="kpill">
+    <span class="kpill-icon">⚖️</span>
+    <div class="kpill-body">
+      Ask these before recommending finance:<br>
+      <strong>1.</strong> Can they pay interest? (cash flows) &nbsp; <strong>2.</strong> Do they have security? (assets) &nbsp; <strong>3.</strong> How much debt do they already have? (gearing) &nbsp; <strong>4.</strong> What stage are they? (startup vs established) &nbsp; <strong>5.</strong> What are market conditions? (interest rates, share price)
+    </div>
+  </div>
+
+  <div class="scen">
+    <div class="scen-head">
+      <h4>🏭 MegaBuild Ltd — £40m Factory</h4>
+      <div class="stag">Profitable · Low gearing · Owns £60m property · Interest rate: 5% · Strong cash flows</div>
+    </div>
+    <div class="scen-body">
+      <p>Established UK manufacturer, consistent profits, significant property assets, and very little existing debt. They want to build a new £40m factory. The bank is willing to lend at 5%.</p>
+      <div class="scen-choices">
+        <button class="schoice" onclick="pickScen(1,'d',this)">Secured Debt (Loan/Mortgage)</button>
+        <button class="schoice" onclick="pickScen(1,'e',this)">Equity (Share Issue)</button>
+        <button class="schoice" onclick="pickScen(1,'m',this)">Mix of Both</button>
+      </div>
+      <div class="scen-reveal" id="sc1">
+        <strong>Best answer: Secured Debt.</strong> Strong cash flows cover the interest. Property provides excellent security, reducing the bank's risk and keeping the rate at 5%. Low existing gearing means there's room for more debt. A share issue would dilute existing shareholders unnecessarily. Remember: interest on the £40m loan is a <em>finance cost in the P&L</em> — not an operating expense.
+      </div>
+    </div>
+  </div>
+
+  <div class="scen">
+    <div class="scen-head">
+      <h4>🚀 NovaTech — AI Startup, Needs £5m</h4>
+      <div class="stag">2 years old · No profit · No assets · Banks declined · High-growth potential</div>
+    </div>
+    <div class="scen-body">
+      <p>Promising AI product but zero profits and nothing to offer as security. Three banks have already said no. They desperately need £5m to hire engineers and scale up.</p>
+      <div class="scen-choices">
+        <button class="schoice" onclick="pickScen(2,'d',this)">Bank Loan (Debt)</button>
+        <button class="schoice" onclick="pickScen(2,'e',this)">Venture Capital (Equity)</button>
+        <button class="schoice" onclick="pickScen(2,'i',this)">Retained Earnings (Internal)</button>
+      </div>
+      <div class="scen-reveal" id="sc2">
+        <strong>Only option: Venture Capital (Equity).</strong> No assets = no security for a loan. No profits = can't make interest payments. No retained earnings = they barely exist. Venture capitalists (VCs) accept high risk in exchange for shares, betting on future growth. Founders give up some ownership but avoid mandatory cash outflows. This is how almost all tech startups get funded.
+      </div>
+    </div>
+  </div>
+
+  <div class="scen">
+    <div class="scen-head">
+      <h4>🌿 GreenEnergy Plc — Already Listed, Tough Conditions</h4>
+      <div class="stag">Public company · Share price −30% · Gearing: 60% · Interest rates: 8% · Needs £20m</div>
+    </div>
+    <div class="scen-body">
+      <p>Listed on the stock exchange. Wants to build a wind farm but faces a 30% share price drop, 8% interest rates, and is already 60% debt-funded. Every option has a downside.</p>
+      <div class="scen-choices">
+        <button class="schoice" onclick="pickScen(3,'d',this)">Issue More Bonds (Debt)</button>
+        <button class="schoice" onclick="pickScen(3,'e',this)">Rights Issue (Equity to existing investors)</button>
+        <button class="schoice" onclick="pickScen(3,'w',this)">Wait — use Retained Earnings</button>
+      </div>
+      <div class="scen-reveal" id="sc3">
+        <strong>No perfect answer — this is intentional.</strong> More debt at 8% with 60% gearing risks financial distress. A rights issue (offering new shares to existing shareholders at a discount) is viable even with a falling price. Waiting avoids both risks but delays the project. <em>Real CFOs face exactly this.</em> The key skill is weighing trade-offs and justifying your recommendation — not finding the "right" answer. Capital structure decisions are rarely black and white.
+      </div>
+    </div>
+  </div>
+
+  <div class="slabel">Part B — Gearing Simulator</div>
+  <div class="kpill">
+    <span class="kpill-icon">📐</span>
+    <div class="kpill-body">
+      <strong>Gearing</strong> = (Total Debt ÷ Total Capital) × 100. A company with 70% gearing is <span class="hl">highly geared</span> — relies heavily on debt, higher financial risk. Below 50% is considered <span class="hl">low gearing</span>. Slide the controls and see the verdict change.
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h3>📐 Move the sliders — see the verdict live</h3></div>
+    <div class="card-b">
+      <div class="gear-wrap">
+        <div class="gear-item">
+          <label>Total Debt (£m) <span id="gDebtVal">50</span></label>
+          <input type="range" id="gDebt" min="0" max="200" value="50" oninput="calcGear()">
+        </div>
+        <div class="gear-item">
+          <label>Total Equity (£m) <span id="gEquVal">100</span></label>
+          <input type="range" id="gEqu" min="1" max="200" value="100" oninput="calcGear()">
+        </div>
+        <div class="gear-item">
+          <label>Interest Rate (%) <span id="gRateVal">5</span></label>
+          <input type="range" id="gRate" min="1" max="20" value="5" oninput="calcGear()">
+        </div>
+      </div>
+      <div style="margin:.7rem 0 .3rem;font-size:.72rem;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--grey);">Gearing Ratio</div>
+      <div class="gear-bar-wrap"><div class="gear-bar" id="gBar" style="width:33%"></div></div>
+      <div class="gear-verdict" id="gVerdict">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ACTIVITY 6 — BUZZER ROUND
+══════════════════════════════════════════ -->
+
+<div class="panel" id="p6">
+  <div class="intro" data-num="6">
+    <div class="intro-tag">Activity 6 of 6</div>
+    <h2>The Buzzer Round</h2>
+    <p>12 rapid-fire True / False statements covering everything from this lecture. One person reads the statement aloud — the whole group shouts TRUE or FALSE — then you click to find out. First to shout gets the group point!</p>
+    <div class="intro-meta"><span class="imeta">⏱ 10 min</span><span class="imeta">👥 Competitive!</span><span class="imeta">✦ True / False</span></div>
+  </div>
+
+  <div class="buzz-score-row">
+    <span class="buzz-score">Score: <span id="buzzScore">0</span> / <span id="buzzTotal">12</span></span>
+    <span class="buzz-score">Question <span id="buzzQ">1</span> of 12</span>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="buzzBar" style="width:0%"></div></div>
+
+  <div class="buzzer-card" id="buzzCard">
+    <div class="bq-num" id="bqNum">Statement 1 of 12</div>
+    <div class="bq-txt" id="bqTxt">Loading…</div>
+    <div class="bq-context" id="bqCtx"></div>
+    <div class="buzzer-row">
+      <button class="b-true" id="btnTrue" onclick="buzzAns(true)">TRUE</button>
+      <button class="b-false" id="btnFalse" onclick="buzzAns(false)">FALSE</button>
+    </div>
+    <div class="bq-result" id="bqResult"></div>
+  </div>
+
+  <div class="buzzer-nav">
+    <button class="skip-btn" id="buzzNext" style="display:none;" onclick="nextBuzz()">Next Statement →</button>
+    <button class="btn-outline" onclick="resetBuzz()">↺ Start Again</button>
+  </div>
+
+  <div class="scoreboard" id="buzzSb">
+    <div class="sb-big" id="buzzFinal">0/12</div>
+    <div class="sb-label">Group Score</div>
+    <div class="sb-msg" id="buzzMsg"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+
+<script>
+/* ─── TAB NAV ─── */
+function goTab(n,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p'+n).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ─── TOAST ─── */
+function showToast(msg,good){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast up'+(good?'':' bad-t');
+  clearTimeout(t._tid);
+  t._tid=setTimeout(()=>t.classList.remove('up'),2200);
+}
+
+/* ─── DRAG CORE ─── */
+let _dragged=null;
+function initDragChips(){
+  document.querySelectorAll('.chip[draggable]').forEach(c=>{
+    c.addEventListener('dragstart',()=>{_dragged=c;setTimeout(()=>c.classList.add('dragging'),0);});
+    c.addEventListener('dragend',()=>c.classList.remove('dragging'));
+  });
+  // drop zones (generic)
+  document.querySelectorAll('.dzone,.chip-pool,.sys-pool,.sys-box').forEach(z=>{
+    z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('over');});
+    z.addEventListener('dragleave',()=>z.classList.remove('over'));
+    z.addEventListener('drop',e=>{
+      e.preventDefault();z.classList.remove('over');
+      if(_dragged){_dragged.classList.remove('ok','no');z.appendChild(_dragged);_dragged=null;}
+    });
+  });
+  // P&L slots handled via ondrop attributes
+
+  // TOUCH
+  let _tc=null,_cl=null;
+  document.querySelectorAll('.chip[draggable]').forEach(c=>{
+    c.addEventListener('touchstart',e=>{
+      _tc=c;const t=e.touches[0];
+      _cl=c.cloneNode(true);
+      _cl.style.cssText=`position:fixed;opacity:.55;pointer-events:none;z-index:9999;left:${t.clientX-55}px;top:${t.clientY-18}px;min-width:${c.offsetWidth}px;`;
+      document.body.appendChild(_cl);
+    },{passive:true});
+    c.addEventListener('touchmove',e=>{
+      if(!_cl)return;const t=e.touches[0];
+      _cl.style.left=(t.clientX-55)+'px';_cl.style.top=(t.clientY-18)+'px';
+    },{passive:true});
+    c.addEventListener('touchend',e=>{
+      if(!_cl)return;_cl.remove();_cl=null;
+      const t=e.changedTouches[0];
+      const el=document.elementFromPoint(t.clientX,t.clientY);
+      const z=el?el.closest('.dzone,.chip-pool,.sys-pool,.sys-box,.pl-slot'):null;
+      if(z&&_tc){_tc.classList.remove('ok','no');z.appendChild(_tc);}
+      _tc=null;
+    });
+  });
+}
+
+/* ─── ACT 1 DROP CHECK ─── */
+function checkDrop(id,zones){
+  let ok=0,tot=0;
+  zones.forEach(zid=>{
+    const z=document.getElementById(zid);
+    if(!z)return;
+    z.querySelectorAll('.chip').forEach(c=>{
+      tot++;
+      const match=(c.dataset.ans||c.dataset.sys||c.dataset.plid)===z.dataset.col;
+      c.classList.remove('ok','no');
+      c.classList.add(match?'ok':'no');
+      if(match)ok++;
+    });
+  });
+  if(tot===0){showToast('Drag some items first!',false);return;}
+  if(ok===tot)showToast('🎉 Perfect — all '+tot+' correct!',true);
+  else showToast(ok+'/'+tot+' correct. Red ones are wrong.',false);
+}
+function resetDrop(id,poolId,zones){
+  const pool=document.getElementById(poolId);
+  zones.forEach(zid=>{
+    const z=document.getElementById(zid);
+    if(!z)return;
+    z.querySelectorAll('.chip').forEach(c=>{c.classList.remove('ok','no');pool.appendChild(c);});
+  });
+}
+
+/* ─── ACT 2 SYS MAP ─── */
+function dzOver(e,el){e.preventDefault();el.classList.add('over');}
+function dzLeave(el){el.classList.remove('over');}
+function sysDrop(e,box){
+  e.preventDefault();box.classList.remove('over');
+  if(_dragged){
+    _dragged.classList.remove('ok','no');
+    box.querySelector('.examples').appendChild(_dragged);
+    box.classList.add('filled');
+    _dragged=null;
+  }
+}
+function checkSys(){
+  let ok=0,tot=0;
+  ['sys-inst','sys-mkt','sys-instr','sys-svc'].forEach(id=>{
+    const box=document.getElementById(id);
+    box.querySelectorAll('.chip').forEach(c=>{
+      tot++;
+      const match=c.dataset.sys===box.dataset.sys;
+      c.classList.remove('ok','no');c.classList.add(match?'ok':'no');
+      if(match)ok++;
+    });
+  });
+  if(tot===0){showToast('Drag some items first!',false);return;}
+  if(ok===tot)showToast('🎉 Perfect — all '+tot+' correct!',true);
+  else showToast(ok+'/'+tot+' correct. Red = wrong box.',false);
+}
+function resetSys(){
+  const pool=document.getElementById('sysPool');
+  ['sys-inst','sys-mkt','sys-instr','sys-svc'].forEach(id=>{
+    document.getElementById(id).querySelectorAll('.chip').forEach(c=>{c.classList.remove('ok','no');pool.appendChild(c);});
+  });
+}
+
+/* ─── ACT 2 MATCH ─── */
+let _mT=null,_mScore2=0;
+function pickT(el){
+  if(el.classList.contains('done'))return;
+  document.querySelectorAll('.term-i').forEach(t=>t.classList.remove('sel-t'));
+  el.classList.add('sel-t');_mT=el;
+  if(document.querySelector('.def-i.sel-d'))tryM2();
+}
+function pickD(el){
+  if(el.classList.contains('done'))return;
+  document.querySelectorAll('.def-i').forEach(d=>d.classList.remove('sel-d'));
+  el.classList.add('sel-d');
+  if(_mT)tryM2();
+}
+function tryM2(){
+  const dEl=document.querySelector('.def-i.sel-d');
+  if(!_mT||!dEl)return;
+  if(_mT.dataset.mid===dEl.dataset.mid){
+    [_mT,dEl].forEach(e=>{e.classList.remove('sel-t','sel-d');e.classList.add('done');e.onclick=null;});
+    _mT=null;_mScore2++;
+    document.getElementById('m2cnt').textContent=_mScore2+' / 8';
+    document.getElementById('m2bar').style.width=(_mScore2/8*100)+'%';
+    showToast('✓ Match!',true);
+    if(_mScore2===8)showToast('🎉 All 8 matched!',true);
+  } else {
+    [_mT,dEl].forEach(e=>{e.classList.add('flash-no');setTimeout(()=>{e.classList.remove('flash-no','sel-t','sel-d');},600);});
+    _mT=null;showToast('✗ Not a match — try again',false);
+  }
+}
+function resetMatch2(){
+  _mT=null;_mScore2=0;
+  document.getElementById('m2cnt').textContent='0 / 8';
+  document.getElementById('m2bar').style.width='0%';
+  document.querySelectorAll('.term-i').forEach(el=>{
+    el.className='mitem term-i';el.onclick=()=>pickT(el);
+  });
+  document.querySelectorAll('.def-i').forEach(el=>{
+    el.className='mitem def-i';el.onclick=()=>pickD(el);
+  });
+}
+
+/* ─── ACT 3 P&L BUILDER ─── */
+let _plDrag=null;
+function initPLDrag(){
+  document.querySelectorAll('#plPool .chip').forEach(c=>{
+    c.addEventListener('dragstart',()=>{_plDrag=c;setTimeout(()=>c.classList.add('dragging'),0);});
+    c.addEventListener('dragend',()=>c.classList.remove('dragging'));
+  });
+}
+function plDrop(e,slot){
+  e.preventDefault();slot.classList.remove('over');
+  if(!_plDrag)return;
+  const old=slot.querySelector('.chip');
+  if(old)document.getElementById('plPool').appendChild(old);
+  const hint=slot.querySelector('.pl-slot-hint');
+  if(hint)hint.style.display='none';
+  slot.appendChild(_plDrag);
+  slot.classList.add('filled');
+  _plDrag=null;
+}
+function checkPL(){
+  let ok=0;
+  for(let i=1;i<=7;i++){
+    const slot=document.getElementById('ps'+i);
+    const chip=slot.querySelector('.chip');
+    slot.classList.remove('ok-slot','no-slot');
+    if(chip){
+      if(chip.dataset.plid===slot.dataset.ex){chip.classList.add('ok');slot.classList.add('ok-slot');ok++;}
+      else{chip.classList.add('no');slot.classList.add('no-slot');}
+    }
+  }
+  const fb=document.getElementById('plFb');
+  fb.style.display='block';
+  if(ok===7){
+    fb.style.cssText='display:block;background:#1a1a1a;border:1px solid var(--white);color:var(--white);border-radius:9px;padding:.85rem 1rem;font-size:.84rem;line-height:1.5;';
+    fb.innerHTML='🎉 Perfect P&L! Key insight: <strong>Finance Costs sit BELOW operating profit</strong> — because interest comes from a financing decision, not from running the business. Dividends don\'t appear at all.';
+  } else {
+    fb.style.cssText='display:block;background:#111;border:1px solid var(--grey);color:var(--silver);border-radius:9px;padding:.85rem 1rem;font-size:.84rem;line-height:1.5;';
+    fb.innerHTML=ok+'/7 correct. Order: Revenue → Cost of Sales → Gross Profit → Operating Expenses → Operating Profit → Finance Costs (Interest) → Net Profit before Tax.';
+  }
+}
+function resetPL(){
+  const pool=document.getElementById('plPool');
+  for(let i=1;i<=7;i++){
+    const s=document.getElementById('ps'+i);
+    const c=s.querySelector('.chip');
+    if(c){c.classList.remove('ok','no');pool.appendChild(c);}
+    s.classList.remove('filled','ok-slot','no-slot');
+    const hint=s.querySelector('.pl-slot-hint');
+    if(hint)hint.style.display='';
+  }
+  document.getElementById('plFb').style.display='none';
+}
+function calcPL(){
+  const rev=parseFloat(document.getElementById('plRev').value)||0;
+  const cos=parseFloat(document.getElementById('plCos').value)||0;
+  const opex=parseFloat(document.getElementById('plOpex').value)||0;
+  const loan=parseFloat(document.getElementById('plLoan').value)||0;
+  const rate=parseFloat(document.getElementById('plRate').value)||0;
+  const gp=rev-cos,op=gp-opex,fc=loan*(rate/100),np=op-fc;
+  const f=n=>n||n===0?'£'+n.toFixed(1)+'m':'—';
+  document.getElementById('r_gp').textContent=f(rev||cos?gp:0)||'—';
+  document.getElementById('r_op').textContent=rev||opex?f(op):'—';
+  document.getElementById('r_fc').textContent=loan||rate?f(fc):'—';
+  document.getElementById('r_np').textContent=rev?f(np):'—';
+  if(rev&&loan)document.getElementById('divNote').style.display='block';
+}
+
+/* ─── ACT 4 IPO ─── */
+function fmtD(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function showIPO(id,sh,pr,fp,ex){
+  const g=sh*pr,u=g*fp,n=g-u-ex;
+  document.getElementById(id+'r1').textContent=fmtD(g);
+  document.getElementById(id+'r2').textContent=fmtD(u);
+  document.getElementById(id+'r3').textContent=fmtD(n);
+  document.getElementById(id+'res').style.display='block';
+}
+function checkIPO(id,sh,pr,fp,ex){showIPO(id,sh,pr,fp,ex);}
+function revIPO(id,sh,pr,fp,ex){showIPO(id,sh,pr,fp,ex);}
+function calcOwn(){
+  const s=parseFloat(document.getElementById('cs').value)||0;
+  const p=parseFloat(document.getElementById('cp').value)||0;
+  const f=parseFloat(document.getElementById('cf').value)||0;
+  const e=parseFloat(document.getElementById('ce').value)||0;
+  const es=parseFloat(document.getElementById('ces').value)||0;
+  const pp=parseFloat(document.getElementById('cpp').value)||0;
+  if(s&&p){
+    const g=s*p,u=g*(f/100),n=g-u-e,tot=es+s,mc=tot*pp;
+    document.getElementById('cr1').textContent=fmtD(g);
+    document.getElementById('cr2').textContent=fmtD(u);
+    document.getElementById('cr3').textContent=fmtD(n);
+    document.getElementById('cr4').textContent=tot.toLocaleString('en-US')+' shares';
+    document.getElementById('cr5').textContent=mc?fmtD(mc):'(enter post-IPO price)';
+  }
+}
+
+/* ─── ACT 5 SCENARIOS ─── */
+const scMap={d:'Secured Debt',e:'Equity',m:'Mix',w:'Wait/Internal',i:'Internal'};
+function pickScen(n,ch,btn){
+  btn.closest('.scen-body').querySelectorAll('.schoice').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('sc'+n).classList.add('show');
+}
+
+/* ─── ACT 5 GEARING ─── */
+function calcGear(){
+  const d=parseFloat(document.getElementById('gDebt').value);
+  const eq=parseFloat(document.getElementById('gEqu').value);
+  const r=parseFloat(document.getElementById('gRate').value);
+  document.getElementById('gDebtVal').textContent=d;
+  document.getElementById('gEquVal').textContent=eq;
+  document.getElementById('gRateVal').textContent=r;
+  const g=(d/(d+eq)*100).toFixed(1);
+  const interest=(d*r/100).toFixed(1);
+  document.getElementById('gBar').style.width=Math.min(g,100)+'%';
+  let verdict='',risk='';
+  if(g<25){verdict='Very low gearing.';risk='Safe — company primarily funded by equity. Very low financial risk. Could comfortably take on more debt if needed.';}
+  else if(g<50){verdict='Low-to-moderate gearing.';risk='Healthy — reasonable mix of debt and equity. Interest payments are manageable.';}
+  else if(g<70){verdict='Moderate-to-high gearing.';risk='Getting risky — more than half the capital is borrowed. Interest payments put pressure on cash flows.';}
+  else{verdict='⚠️ Highly geared.';risk='Dangerous — company is heavily reliant on debt. A drop in profits could make it impossible to pay interest. Lenders become nervous.';}
+  document.getElementById('gVerdict').innerHTML=`<strong>Gearing: ${g}% &nbsp;|&nbsp; Annual Interest: £${interest}m</strong><br>${verdict} ${risk}`;
+}
+
+/* ─── ACT 6 BUZZER ROUND ─── */
+const BUZZ=[
+  {q:'Interest on a bank loan appears as an operating expense in the P&L.',a:false,exp:'FALSE. Interest is a finance cost — it appears BELOW operating profit. It comes from a financing decision, not from running the business.'},
+  {q:'Dividends paid to shareholders appear in the Profit & Loss statement.',a:false,exp:'FALSE. Dividends are NOT in the P&L. They come out of retained earnings on the balance sheet. Only interest (debt) appears in the P&L.'},
+  {q:'A debenture is usually unsecured debt — it is backed only by the company\'s creditworthiness.',a:true,exp:'TRUE. Debentures are typically unsecured, making them riskier than bonds (which are secured on assets). Higher risk = often higher interest rate.'},
+  {q:'An IPO takes place in the secondary market.',a:false,exp:'FALSE. An IPO is a PRIMARY market event — the company issues NEW shares directly to investors. The secondary market is where existing shares are later traded between investors.'},
+  {q:'Retained earnings are profits kept inside the business instead of paid out as dividends.',a:true,exp:'TRUE. Retained earnings are the most common internal source of finance — profits reinvested into the business rather than distributed to shareholders.'},
+  {q:'A highly geared company has more equity than debt in its capital structure.',a:false,exp:'FALSE. A highly geared company relies MORE on debt than equity. Gearing = Debt ÷ Total Capital. High gearing = high financial risk.'},
+  {q:'Market capitalisation is calculated as: Total Shares Outstanding × Post-IPO Share Price.',a:true,exp:'TRUE. Market cap = Total Shares × Share Price. Saudi Aramco\'s IPO valued the company at over $1.7 trillion.'},
+  {q:'A bank overdraft is an example of long-term external finance.',a:false,exp:'FALSE. An overdraft is SHORT-TERM external finance — a flexible facility to cover short-term cash shortfalls. Mortgages and debentures are long-term.'},
+  {q:'When investors trade shares on the stock exchange, the company receives new money.',a:false,exp:'FALSE. Secondary market trading — buying/selling existing shares — brings NO new money to the company. Only the primary market (IPO or rights issue) raises new capital for the firm.'},
+  {q:'Venture capital is a form of equity finance, not debt.',a:true,exp:'TRUE. Venture capitalists invest in exchange for shares (equity) — they take ownership risk, not lending risk. No mandatory interest payments.'},
+  {q:'The underwriter\'s fee is deducted from gross proceeds before the company receives its net proceeds.',a:true,exp:'TRUE. Net Proceeds = Gross Proceeds − Underwriting Fee − Other Expenses. The underwriter (investment bank) earns its fee for managing the IPO.'},
+  {q:'A company can always choose between debt and equity freely, regardless of its situation.',a:false,exp:'FALSE. The choice is constrained by: existing gearing, profitability, assets available for security, market conditions, interest rates, and share price. NovaTech had NO real choice — it had to use equity (VC) because banks refused to lend.'},
+];
+
+let buzzIdx=0,buzzCorrect=0,buzzAnswered=false;
+
+function renderBuzz(){
+  const q=BUZZ[buzzIdx];
+  document.getElementById('bqNum').textContent='Statement '+(buzzIdx+1)+' of '+BUZZ.length;
+  document.getElementById('bqTxt').textContent=q.q;
+  document.getElementById('bqCtx').textContent='';
+  document.getElementById('bqResult').className='bq-result';
+  document.getElementById('bqResult').textContent='';
+  document.getElementById('btnTrue').disabled=false;
+  document.getElementById('btnFalse').disabled=false;
+  document.getElementById('btnTrue').style.opacity='1';
+  document.getElementById('btnFalse').style.opacity='1';
+  document.getElementById('buzzNext').style.display='none';
+  document.getElementById('buzzQ').textContent=buzzIdx+1;
+  document.getElementById('buzzBar').style.width=((buzzIdx)/BUZZ.length*100)+'%';
+  buzzAnswered=false;
+}
+function buzzAns(picked){
+  if(buzzAnswered)return;
+  buzzAnswered=true;
+  const q=BUZZ[buzzIdx];
+  const correct=picked===q.a;
+  if(correct)buzzCorrect++;
+  document.getElementById('buzzScore').textContent=buzzCorrect;
+  const res=document.getElementById('bqResult');
+  res.textContent=(correct?'✓ Correct! ':'✗ Wrong. ')+q.exp;
+  res.className='bq-result show '+(correct?'ok-r':'no-r');
+  document.getElementById('btnTrue').disabled=true;
+  document.getElementById('btnFalse').disabled=true;
+  document.getElementById('btnTrue').style.opacity=q.a?'1':'.35';
+  document.getElementById('btnFalse').style.opacity=q.a?'.35':'1';
+  showToast(correct?'✓ Correct!':'✗ Wrong',correct);
+  if(buzzIdx<BUZZ.length-1){
+    document.getElementById('buzzNext').style.display='inline-block';
+  } else {
+    setTimeout(()=>endBuzz(),1200);
+  }
+}
+function nextBuzz(){buzzIdx++;renderBuzz();}
+function endBuzz(){
+  document.getElementById('buzzBar').style.width='100%';
+  const sb=document.getElementById('buzzSb');
+  sb.classList.add('show');
+  document.getElementById('buzzFinal').textContent=buzzCorrect+'/'+BUZZ.length;
+  const msgs=['Go back through all the activities — every answer is in there!','Keep going — re-read the key tips in each activity.','Good effort! A few concepts to revisit.','Solid work — strong understanding building up.','Great job! Almost perfect.','🎉 Outstanding! Full marks — you\'ve mastered Lecture 7!'];
+  const idx=Math.min(Math.floor(buzzCorrect/2),5);
+  document.getElementById('buzzMsg').textContent=msgs[idx];
+}
+function resetBuzz(){
+  buzzIdx=0;buzzCorrect=0;buzzAnswered=false;
+  document.getElementById('buzzSb').classList.remove('show');
+  document.getElementById('buzzScore').textContent='0';
+  document.getElementById('buzzBar').style.width='0%';
+  renderBuzz();
+}
+
+/* ─── INIT ─── */
+document.addEventListener('DOMContentLoaded',()=>{
+  initDragChips();
+  initPLDrag();
+  calcGear();
+  renderBuzz();
+});
+</script>
+
+</body>
+</html>
